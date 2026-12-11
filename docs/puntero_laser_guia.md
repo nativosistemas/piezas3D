@@ -78,7 +78,7 @@ Cotas que resultan (las imprime `src/puntero_laser_parametros.scad` con `echo`):
    (sección 4.1). Si difieren de los valores del diseño
    entregado, cargarlos en `src/puntero_laser_parametros.scad` y regenerar los STL (sección 4.3).
 2. **Imprimir la probeta del 608** y calibrar `ajuste_608` (sección 3.1). Si el valor cambia,
-   regenerar los 14 STL.
+   regenerar los 3 STL que lo usan (sección 3.1).
 3. **Imprimir el resto de las piezas** en PETG (sección 1).
 4. **Comprar los componentes** de la lista de materiales (sección 2). Con el relé, fijarse que sea
    compatible con 3,3 V (sección 5.4). Herramientas: un **multímetro** (para ajustar el regulador,
@@ -110,7 +110,8 @@ Cotas que resultan (las imprime `src/puntero_laser_parametros.scad` con `echo`):
 > imprimir el resto.
 
 **Orden de impresión**: imprimir **primero la probeta de ajuste del 608** (sección 3.1). Si el valor
-de `ajuste_608` cambia, hay que **regenerar los 14 STL** antes de imprimir el resto.
+de `ajuste_608` cambia, hay que **regenerar la base y los dos brazos** antes de imprimir el resto
+(sección 3.1).
 
 | Pieza | STL | Cant. | Orientación (cara sobre la cama) | Relleno | Perímetros | Soportes | Adherencia | Masa maciza* |
 |-------|-----|-------|----------------------------------|---------|------------|----------|------------|--------------|
@@ -432,8 +433,14 @@ es +0,3 mm, en pasos de 0,1 mm.
 
 1. Probar un 608ZZ en cada anillo.
 2. Elegir el que entra con **presión firme a mano** (o con una prensa suave) y no tiene juego.
-3. Poner ese valor en `ajuste_608` dentro de `src/puntero_laser_parametros.scad` y regenerar los 10
-   STL (sección 4.3).
+3. Poner ese valor en `ajuste_608` dentro de `src/puntero_laser_parametros.scad`. Se admiten
+   valores intermedios en pasos de 0,01 mm (por ejemplo, 0,15).
+4. Regenerar los **3 STL** que tienen alojamientos de 608: `puntero_laser_adaptador_tripode.stl`,
+   `puntero_laser_brazo_horquilla_motor.stl` y `puntero_laser_brazo_horquilla_cable.stl`. Las otras
+   piezas no usan `ajuste_608`. Los comandos están en la sección 4.3.
+
+Si el anillo de 5 puntos todavía queda chico, o el de 1 punto queda flojo, el valor correcto está
+fuera del rango −0,1 … +0,3 mm y hay que ampliar la probeta antes de seguir.
 
 | Anillo (puntos) | 1 | 2 | 3 | 4 | 5 |
 |-----------------|---|---|---|---|---|
@@ -567,7 +574,8 @@ solo si el trípode está nivelado. Si se desarma la polea, hay que volver a pon
 
 ### 4.3 Regenerar todo
 
-Después de **cualquier** cambio, regenerar los **14 STL**, no solo el de la pieza tocada. Los comandos
+Después de **cualquier** cambio, regenerar los **14 STL**, no solo el de la pieza tocada. La
+única excepción es `ajuste_608`: con ese cambio alcanza con la base y los dos brazos (sección 3.1). Los comandos
 están en `specs/002-puntero-laser-estelar/quickstart.md`, escenario 2, y en
 `specs/006-laser-alimentacion-externa/quickstart.md`, escenario 2 (las 3 piezas del láser sin batería).
 
