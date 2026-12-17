@@ -118,8 +118,8 @@ holgura_tornillo_m3 = 0.3; // [0.1:0.05:0.6]
 holgura_tuerca = 0.2; // [0.1:0.05:0.4]
 // Holgura de paso de los pernos M8
 holgura_perno_m8 = 0.4; // [0.2:0.05:0.8]
-// Ajuste a presión de los 608ZZ (se suma a 22 mm; calibrar con la probeta)
-ajuste_608 = 0.10; // [-0.1:0.01:0.3]
+// Ajuste a presión de los 608ZZ (se suma a 22 mm; calibrado con la probeta: anillo de 4 puntos)
+ajuste_608 = 0.20; // [-0.1:0.01:0.3]
 // Holgura mínima entre el láser y lo que hay debajo al apuntar al cenit
 holgura_barrido = 8; // [5:1:20]
 

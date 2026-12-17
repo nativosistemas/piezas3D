@@ -42,7 +42,7 @@ cuadrática) y 1,35° en el peor caso.
 | `powerbank_largo × _ancho × _alto` | 147 × 71 × 16 mm | `esp32_largo × _ancho` | 48 × 25,5 mm (NodeMCU-32S, filas a 22,86 mm) |
 | `rele_largo × _ancho` | 50 × 26 mm | `uln2003_largo × _ancho` | 35 × 32 mm |
 | `dientes_polea_conducida` | 80 | `largo_correa` | 200 mm |
-| `espesor_brazo` | 12 mm | `ajuste_608` | +0,10 mm |
+| `espesor_brazo` | 12 mm | `ajuste_608` | +0,20 mm (medido con la probeta) |
 | `holgura_encastre` | 0,25 mm | `holgura_colimacion` | 2 mm por lado |
 | `largo_tubo_cuna` | 80 mm | `paso_escala` / `angulo_escala_max` | 15° / 90° (escala de altura) |
 | `diametro_hueco_bateria` | 18,5 mm (18650) | `profundidad_hueco_bateria` | 65 mm |
@@ -444,7 +444,7 @@ fuera del rango −0,1 … +0,3 mm y hay que ampliar la probeta antes de seguir.
 
 | Anillo (puntos) | 1 | 2 | 3 | 4 | 5 |
 |-----------------|---|---|---|---|---|
-| `ajuste_608` | −0,1 | 0 | +0,1 (por defecto) | +0,2 | +0,3 |
+| `ajuste_608` | −0,1 | 0 | +0,1 | +0,2 (medido) | +0,3 |
 
 Un 608 flojo en la base inclina la plataforma con un error que **cambia con el azimut** y que la
 alineación no corrige. Es el ajuste más importante del aparato.
