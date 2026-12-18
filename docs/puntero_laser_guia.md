@@ -42,7 +42,7 @@ cuadrática) y 1,35° en el peor caso.
 | `powerbank_largo × _ancho × _alto` | 147 × 71 × 16 mm | `esp32_largo × _ancho` | 48 × 25,5 mm (NodeMCU-32S, filas a 22,86 mm) |
 | `rele_largo × _ancho` | 50 × 26 mm | `uln2003_largo × _ancho` | 35 × 32 mm |
 | `dientes_polea_conducida` | 80 | `largo_correa` | 200 mm |
-| `espesor_brazo` | 12 mm | `ajuste_608` | +0,20 mm (medido con la probeta) |
+| `espesor_brazo` | 12 mm | `ajuste_608` | +0,20 mm (medido con la probeta de PLA) |
 | `holgura_encastre` | 0,25 mm | `holgura_colimacion` | 2 mm por lado |
 | `largo_tubo_cuna` | 80 mm | `paso_escala` / `angulo_escala_max` | 15° / 90° (escala de altura) |
 | `diametro_hueco_bateria` | 18,5 mm (18650) | `profundidad_hueco_bateria` | 65 mm |
@@ -79,7 +79,7 @@ Cotas que resultan (las imprime `src/puntero_laser_parametros.scad` con `echo`):
    entregado, cargarlos en `src/puntero_laser_parametros.scad` y regenerar los STL (sección 4.3).
 2. **Imprimir la probeta del 608** y calibrar `ajuste_608` (sección 3.1). Si el valor cambia,
    regenerar los 3 STL que lo usan (sección 3.1).
-3. **Imprimir el resto de las piezas** en PETG (sección 1).
+3. **Imprimir el resto de las piezas** en PETG, o en PLA con sus límites (secciones 1 y 1.1).
 4. **Comprar los componentes** de la lista de materiales (sección 2). Con el relé, fijarse que sea
    compatible con 3,3 V (sección 5.4). Herramientas: un **multímetro** (para ajustar el regulador,
    probar el contacto del tubo y la barra de distribución), un **soldador de 30 a 40 W** y **estaño de
@@ -158,13 +158,32 @@ de las poleas tienen perfiles a 45°.
 - Sin "alisado" (ironing) en las caras de apoyo de los rodamientos.
 
 **Material recomendado: PETG**, con boquilla a 230–245 °C y cama a 70–85 °C. Resiste la humedad
-nocturna y la temperatura dentro de un auto al sol. El PLA sirve para pruebas, pero se ablanda a
-~55 °C.
+nocturna y la temperatura dentro de un auto al sol. Si solo hay PLA, también sirve (abajo).
 
 > **Bambu Lab A1**: imprimir el PETG sobre la placa texturizada de PEI, que se despega sola al
 > enfriarse. En una placa lisa (PEI liso o Cool Plate SuperTack) el PETG se pega demasiado y puede
 > arrancar trozos de la superficie: usar laca o pegamento en barra como desmoldeante. En Bambu Studio
 > sirve el perfil "Generic PETG" o el de la marca del filamento. Al ser abierta, no conviene ABS ni ASA.
+
+### 1.1 Imprimir en PLA
+
+Las cargas son chicas: el aparato entero pesa ≈ 930 g. El PLA es más rígido que el PETG, así que la
+horquilla y la plataforma se doblan menos. Se imprime con la misma tabla (orientación, relleno,
+perímetros, sin soportes) y el perfil de PLA del laminador: boquilla a 200–220 °C, cama a 55–65 °C y
+ventilador normal. En la A1 se despega bien de cualquier placa, sin desmoldeante.
+
+Tiene tres límites:
+
+1. **Calibrar el 608 con la probeta impresa en PLA**, con el mismo rollo que las piezas. El PLA se
+   contrae distinto que el PETG, así que el `ajuste_608` de una probeta de PETG no sirve. Si cambia,
+   regenerar la base y los dos brazos (sección 3.1).
+2. **Calor**: el PLA se ablanda a ~55 °C. No dejar el aparato dentro de un auto ni al sol del
+   mediodía; de noche al aire libre no hay problema. El 28BYJ-48 se calienta si queda alimentado
+   mucho tiempo y apoya en el carro: si después de una sesión larga quema al tacto, apagar el aparato
+   entre usos.
+3. **Fluencia** (el PLA se deforma de a poco bajo una fuerza constante, más que el PETG): no apretar
+   de más los M3 de las tuercas embebidas ni el perno M8 del eje de azimut, y revisar cada tanto que
+   la plataforma gire sin juego (paso 11) y que la correa siga tensa (sección 3.2).
 
 ## 2. Ensamblaje y Lista de Materiales (BOM)
 
@@ -431,7 +450,8 @@ minutos.
 La probeta tiene 5 anillos de 22 mm + ajuste. El anillo con **1 punto** es −0,1 mm y el de **5 puntos**
 es +0,3 mm, en pasos de 0,1 mm.
 
-1. Probar un 608ZZ en cada anillo.
+1. Probar un 608ZZ en cada anillo. La probeta va en el mismo material y rollo que las piezas
+   (sección 1.1).
 2. Elegir el que entra con **presión firme a mano** (o con una prensa suave) y no tiene juego.
 3. Poner ese valor en `ajuste_608` dentro de `src/puntero_laser_parametros.scad`. Se admiten
    valores intermedios en pasos de 0,01 mm (por ejemplo, 0,15).
@@ -444,7 +464,7 @@ fuera del rango −0,1 … +0,3 mm y hay que ampliar la probeta antes de seguir.
 
 | Anillo (puntos) | 1 | 2 | 3 | 4 | 5 |
 |-----------------|---|---|---|---|---|
-| `ajuste_608` | −0,1 | 0 | +0,1 | +0,2 (medido) | +0,3 |
+| `ajuste_608` | −0,1 | 0 | +0,1 | +0,2 (medido en PLA) | +0,3 |
 
 Un 608 flojo en la base inclina la plataforma con un error que **cambia con el azimut** y que la
 alineación no corrige. Es el ajuste más importante del aparato.
@@ -851,8 +871,9 @@ Resumen de las recomendaciones de esta guía, en el orden en que aparecen al con
   inclina la plataforma con un error que la alineación no corrige (sección 3.1).
 - **Regenerar todos los STL** después de cualquier cambio de parámetros, no solo el de la pieza tocada
   (sección 4.3).
-- **PETG, no PLA**, para las piezas definitivas: el PLA se ablanda a ~55 °C, por ejemplo dentro de un
-  auto al sol (sección 1).
+- **PETG mejor que PLA** para las piezas definitivas: el PLA se ablanda a ~55 °C, por ejemplo dentro
+  de un auto al sol. En PLA, calibrar el 608 con una probeta de PLA, no dejarlo al sol y no apretar de
+  más los tornillos (sección 1.1).
 - **Sin alisado (ironing)** en las caras de apoyo de los rodamientos, y capa de 0,16 mm en las poleas
   para que los dientes GT2 salgan definidos (sección 1).
 - **Disco de la escala en un color claro**: las rayas se leen mejor, sobre todo de noche (sección 1).

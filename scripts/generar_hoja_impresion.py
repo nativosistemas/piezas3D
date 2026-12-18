@@ -3,6 +3,7 @@
 
     scripts/generar_hoja_impresion.py              antes de calibrar el 608 (3 piezas esperan)
     scripts/generar_hoja_impresion.py --calibrado  ya calibrado: sin probeta, se imprime todo
+    scripts/generar_hoja_impresion.py --material pla   en PLA (guía, sección 1.1); se combina con lo anterior
 
 Lee la tabla de piezas de docs/puntero_laser_guia.md (sección 1), las capturas de docs/img/ y los
 STL de exports/. Escribe exports/puntero_laser_hoja_impresion.html. Necesita ffmpeg (miniaturas).
@@ -27,6 +28,16 @@ DEPENDEN = {"puntero_laser_adaptador_tripode", "puntero_laser_brazo_horquilla_mo
 # Avisos de la sección 1 de la guía que no están en la tabla
 AVISOS = {"puntero_laser_brazo_horquilla_motor":
           "Aguja fina de 42 mm: velocidad normal y ventilador sin llegar al máximo en las últimas capas"}
+
+# Ajustes por material (guía, secciones 1 y 1.1)
+MATERIALES = {
+    "petg": {"material": "PETG (unos 440 g)", "boquilla": "230–245 °C", "cama": "70–85 °C",
+             "pie": "En una placa lisa, poner laca o pegamento en barra: el PETG se pega demasiado. "
+                    "En la placa PEI texturizada no hace falta."},
+    "pla": {"material": "PLA (unos 440 g)", "boquilla": "200–220 °C", "cama": "55–65 °C",
+            "pie": "La probeta va del mismo rollo de PLA que las piezas. Las piezas terminadas no "
+                   "aguantan el sol ni el interior de un auto: entregarlas apenas salgan."},
+}
 
 CSS = """
 *{box-sizing:border-box}body{margin:0;background:#fff;color:#16202a;font:16px/1.5 system-ui,"Segoe UI",Roboto,sans-serif}
@@ -97,7 +108,10 @@ def ficha(p):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--calibrado", action="store_true", help="ajuste_608 ya calibrado")
-    calibrado = ap.parse_args().calibrado
+    ap.add_argument("--material", choices=sorted(MATERIALES), default="petg", help="filamento (petg por omisión)")
+    args = ap.parse_args()
+    calibrado = args.calibrado
+    m = MATERIALES[args.material]
     os.chdir(RAIZ)
     piezas = leer_piezas()
     libres = [p for p in piezas if p["id"] != PROBETA and p["id"] not in DEPENDEN]
@@ -128,16 +142,16 @@ def main():
 <p>{archivos} archivos STL, {total} piezas. Ninguna lleva soportes.</p>
 <a class="b" download="puntero_laser_stl.zip" href="data:application/zip;base64,{base64_de(memoria.getvalue())}">Descargar los STL (ZIP)</a>
 </div></header><main>
-<dl><div><dt>Material</dt><dd>PETG, no PLA (unos 440 g)</dd></div>
-<div><dt>Boquilla</dt><dd>0,4 mm, a 230–245 °C</dd></div>
-<div><dt>Cama</dt><dd>70–85 °C</dd></div>
+<dl><div><dt>Material</dt><dd>{m["material"]}</dd></div>
+<div><dt>Boquilla</dt><dd>0,4 mm, a {m["boquilla"]}</dd></div>
+<div><dt>Cama</dt><dd>{m["cama"]}</dd></div>
 <div><dt>Altura de capa</dt><dd>0,2 mm (polea de altura: 0,16 mm)</dd></div>
 <div><dt>Capas superiores e inferiores</dt><dd>5 y 5</dd></div>
 <div><dt>Escala</dt><dd>100 %, en milímetros. No escalar</dd></div>
 <div><dt>Soportes y alisado (ironing)</dt><dd>No</dd></div>
 <div><dt>Color</dt><dd>Cualquiera; el disco de la escala, claro</dd></div></dl>
 {cuerpo}
-<footer>En una placa lisa, poner laca o pegamento en barra: el PETG se pega demasiado. En la placa PEI texturizada no hace falta.</footer>
+<footer>{m["pie"]}</footer>
 </main></body></html>
 """
     with open(SALIDA, "w", encoding="utf-8") as f:
